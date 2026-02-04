@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<head>
+  <title>San Valentín 💘</title>
+</head>
+
+<style>
+/* FONDO COOL */
+body {
+    margin: 0;
+    height: 100vh;
+    background:
+        radial-gradient(circle at top, #ffe4ec, #ff8fab),
+        linear-gradient(135deg, #ffb3c6, #ffc8dd);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+/* TARJETA */
+.card {
+    background: rgba(255,255,255,0.95);
+    padding: 35px;
+    border-radius: 28px;
+    text-align: center;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+    width: 340px;
+    z-index: 2;
+}
+
+/* TEXTO */
+h1 {
+    color: #e63946;
+    margin-bottom: 15px;
+}
+
+/* GIF */
+.love-img {
+    width: 220px;
+    border-radius: 18px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+/* BOTONES */
+.buttons {
+    position: relative;
+    height: 95px;
+}
+
+button {
+    padding: 10px 22px;
+    font-size: 18px;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+}
+
+#yes {
+    background: #38b000;
+    color: white;
+}
+
+/* BOTÓN NO */
+#no {
+    background: #d00000;
+    color: white;
+    position: absolute;
+}
+
+/* TEXTO QUE TIEMBLA */
+.mensaje {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #555;
+    font-style: italic;
+    animation: shake 0.4s infinite;
+}
+
+/* ANIMACIÓN TEXTO */
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-1px); }
+    50% { transform: translateX(1px); }
+    75% { transform: translateX(-1px); }
+    100% { transform: translateX(0); }
+}
+
+/* GOTITAS DE SUDOR */
+.sweat {
+    position: absolute;
+    width: 6px;
+    height: 10px;
+    background: rgba(173,216,230,0.9);
+    border-radius: 50%;
+    animation: drop 1.2s linear forwards;
+}
+
+@keyframes drop {
+    to {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+}
+
+/* CONFETI */
+.confetti {
+    position: fixed;
+    top: -10px;
+    font-size: 18px;
+    animation: fall linear forwards;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1 id="titulo">¿Quieres ser mi San Valentín? 💕</h1>
+
+    <img src="amor1.jpg" id="image" class="love-img">
+
+    <div class="buttons">
+        <button id="yes" onclick="sayYes()">Sí 💖</button>
+        <button id="no" onmouseover="moveNo()">No 💔</button>
+    </div>
+
+    <p id="mensaje-no" class="mensaje">
+        El botón NO está nervioso 😌
+    </p>
+</div>
+
+<script>
+function moveNo() {
+    const no = document.getElementById("no");
+    const mensaje = document.getElementById("mensaje-no");
+
+    const frases = [
+        "El botón NO está nervioso 😌",
+        "El botón NO está sudando 💦",
+        "El botón NO no corre… se desliza 😳",
+        "El botón NO está bajo presión 😬",
+        "El botón NO dice que no 😏"
+    ];
+
+    no.style.left = Math.random() * 250 + "px";
+    no.style.top = Math.random() * 50 + "px";
+
+    mensaje.innerText =
+        frases[Math.floor(Math.random() * frases.length)];
+
+    // Crear sudor
+    const sweat = document.createElement("div");
+    sweat.classList.add("sweat");
+    sweat.style.left = (no.offsetLeft + 10) + "px";
+    sweat.style.top = (no.offsetTop + 35) + "px";
+    document.body.appendChild(sweat);
+
+    setTimeout(() => sweat.remove(), 1200);
+}
+
+function sayYes() {
+    document.getElementById("image").src = "amor2.gif";
+    document.getElementById("titulo").innerText =
+        "¡Tenemos una date!😮‍💨🤍";
+    document.getElementById("mensaje-no").innerText =
+        "No había escapatoria 🤪💖";
+
+    lanzarConfeti();
+}
+
+function lanzarConfeti() {
+    const emojis = ["💖", "💕", "💘", "❤️", "✨"];
+
+    for (let i = 0; i < 130; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.innerText =
+            emojis[Math.floor(Math.random() * emojis.length)];
+
+        confetti.style.left =
+            Math.random() * window.innerWidth + "px";
+
+        confetti.style.animationDuration =
+            (Math.random() * 2 + 2) + "s";
+
+        confetti.style.fontSize =
+            (Math.random() * 22 + 14) + "px";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 4000);
+    }
+}
+</script>
+
+</body>
+</html>
